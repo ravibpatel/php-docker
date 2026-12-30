@@ -21,7 +21,7 @@ RUN apk update && apk add --no-cache \
         libssh2 \
         libzip-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) exif gd intl zip
+    && docker-php-ext-install -j$(nproc) exif gd intl pdo_mysql zip
 
 # Copy artifacts from official composer image
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
